@@ -1,0 +1,33 @@
+@page
+@model CityBreaks.Web.Pages.FilterPropertiesModel
+<section class="form-card filter-card">
+<span class="eyebrow">PESQUISA DE DESTINOS</span>
+<h1>Filtrar propriedades</h1>
+<form method="get" asp-page="/FilterProperties">
+<div asp-validation-summary="All"></div>
+<div class="filter-grid">
+<div><label asp-for="MinPrice">Preço mínimo</label><input asp-for="MinPrice" type="number" min="0" step="0.01" /></div>
+<div><label asp-for="MaxPrice">Preço máximo</label><input asp-for="MaxPrice" type="number" min="0" step="0.01" /></div>
+<div><label asp-for="CityName">Cidade</label><input asp-for="CityName" placeholder="Toronto" /></div>
+<div><label asp-for="PropertyName">Nome da propriedade</label><input asp-for="PropertyName" placeholder="Hotel" /></div>
+</div>
+<p><button type="submit">Pesquisar</button><a class="cancel-edit" asp-page="/FilterProperties">Limpar filtros</a></p>
+</form>
+</section>
+@if (ViewData.ModelState.IsValid)
+{
+<section class="form-card filter-card">
+<h2>Filtros aplicados</h2>
+<p>Preço mínimo: @(Model.MinPrice?.ToString("F2") ?? "Todos") | Preço máximo: @(Model.MaxPrice?.ToString("F2") ?? "Todos")</p>
+<p>Cidade: @(string.IsNullOrWhiteSpace(Model.CityName) ? "Todas" : Model.CityName) | Propriedade: @(string.IsNullOrWhiteSpace(Model.PropertyName) ? "Todas" : Model.PropertyName)</p>
+<h2>Resultados (@Model.Results.Count)</h2>
+@if (Model.Results.Count == 0) { <p>Nenhuma propriedade encontrada.</p> }
+<ul class="property-list">
+@foreach (var property in Model.Results)
+{
+<li><span><strong>@property.Name</strong><br />@property.City.Name — @property.City.Country.CountryName</span><span class="price">@property.PricePerNight.ToString("F2") / noite</span><a class="details" asp-page="/CityDetails" asp-route-name="@property.City.Name">Ver detalhes</a></li>
+}
+</ul>
+</section>
+}
+<p><a asp-page="/Index">Voltar para destinos</a></p>

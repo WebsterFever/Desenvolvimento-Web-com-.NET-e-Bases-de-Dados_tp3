@@ -1,0 +1,14 @@
+@page "{id:int}"
+@model CityBreaks.Web.Pages.EditPropertyModel
+<section class="form-card">
+<span class="eyebrow">EDITAR PROPRIEDADE</span>
+<h1>Atualizar propriedade</h1>
+<form method="post" asp-page="/EditProperty" asp-route-id="@Model.Property.Id">
+    <div asp-validation-summary="All"></div>
+    <p><label asp-for="Property.Name">Nome da propriedade</label><input asp-for="Property.Name" maxlength="150" required /><span asp-validation-for="Property.Name"></span></p>
+    <p><label asp-for="Property.PricePerNight">Preço por noite</label><input asp-for="Property.PricePerNight" type="number" min="0.01" step="0.01" required /><span asp-validation-for="Property.PricePerNight"></span></p>
+    <p><label asp-for="Property.CityId">Cidade</label><select asp-for="Property.CityId" asp-items="Model.Cities" required></select><span asp-validation-for="Property.CityId"></span></p>
+    <button type="submit">Salvar alterações</button>
+    <a class="cancel-edit" asp-page="/Index">Cancelar</a>
+</form>
+</section>

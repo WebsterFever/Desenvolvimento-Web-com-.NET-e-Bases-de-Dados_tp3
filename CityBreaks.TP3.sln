@@ -10,12 +10,18 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Exercicio3", "Exercicio3\Ci
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Exercicio4", "Exercicio4\CityBreaks.Web\Exercicio4.CityBreaks.Web.csproj", "{A6F7D102-4A33-4C12-9B10-444444444444}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Exercicio5", "Exercicio5\CityBreaks.Web\Exercicio5.CityBreaks.Web.csproj", "{A6F7D102-4A33-4C12-9B10-555555555555}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A6F7D102-4A33-4C12-9B10-555555555555}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6F7D102-4A33-4C12-9B10-555555555555}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6F7D102-4A33-4C12-9B10-555555555555}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6F7D102-4A33-4C12-9B10-555555555555}.Release|Any CPU.Build.0 = Release|Any CPU
 		{A6F7D102-4A33-4C12-9B10-444444444444}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A6F7D102-4A33-4C12-9B10-444444444444}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A6F7D102-4A33-4C12-9B10-444444444444}.Release|Any CPU.ActiveCfg = Release|Any CPU

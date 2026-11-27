@@ -21,7 +21,7 @@ O modelo `Models/Country.cs` contém propriedades mínimas (`Id` e `Name`) para 
 
 ```text
 Exercicio1/CityBreaks.Web/
-├── CityBreaks.Web.csproj
+├── Exercicio1.CityBreaks.Web.csproj
 ├── Program.cs
 ├── appsettings.json
 ├── appsettings.Development.json
@@ -45,15 +45,15 @@ Exercicio1/CityBreaks.Web/
 ### Executar no Visual Studio 2022
 
 1. Clone este repositório.
-2. Abra `Exercicio1/CityBreaks.Web/CityBreaks.Web.csproj` no Visual Studio 2022 com suporte a ASP.NET e desenvolvimento web e .NET 8 SDK.
+2. Abra `Exercicio1/CityBreaks.Web/Exercicio1.CityBreaks.Web.csproj` no Visual Studio 2022 com suporte a ASP.NET e desenvolvimento web e .NET 8 SDK.
 3. Restaure os pacotes NuGet (geralmente automaticamente).
 4. Execute com **F5** ou **Ctrl+F5**.
 
 Alternativamente, com o SDK do .NET 8 instalado:
 
 ```bash
-dotnet restore Exercicio1/CityBreaks.Web/CityBreaks.Web.csproj
-dotnet run --project Exercicio1/CityBreaks.Web/CityBreaks.Web.csproj
+dotnet restore Exercicio1/CityBreaks.Web/Exercicio1.CityBreaks.Web.csproj
+dotnet run --project Exercicio1/CityBreaks.Web/Exercicio1.CityBreaks.Web.csproj
 ```
 
 > **SQLite:** a conexão está definida como `Data Source=citybreaks.db`. O arquivo será criado quando o banco for efetivamente inicializado (por exemplo, por uma migration aplicada). Este exercício pede apenas a configuração do contexto, não a criação de migrations.

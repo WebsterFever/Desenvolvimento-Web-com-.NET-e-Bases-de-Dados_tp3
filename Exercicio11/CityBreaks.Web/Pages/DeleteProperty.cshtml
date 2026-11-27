@@ -1,0 +1,12 @@
+@page "{id:int}"
+@model CityBreaks.Web.Pages.DeletePropertyModel
+<section class="form-card">
+<span class="eyebrow">REMOÇÃO LÓGICA</span>
+<h1>Excluir propriedade?</h1>
+<p>Você deseja excluir <strong>@Model.Property.Name</strong>?</p>
+<p>O registro permanecerá no banco para preservar o histórico.</p>
+<form method="post" asp-page="/DeleteProperty" asp-route-id="@Model.Property.Id">
+<button class="danger-button" type="submit">Confirmar exclusão</button>
+<a class="cancel-edit" asp-page="/Index">Cancelar</a>
+</form>
+</section>

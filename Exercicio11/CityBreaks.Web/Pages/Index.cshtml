@@ -1,0 +1,26 @@
+@page
+@model CityBreaks.Web.Pages.IndexModel
+<section class="hero">
+    <div><span class="eyebrow">CITYBREAKS / EXERCÍCIO 11</span><h1>Explore novos destinos.</h1><p>Encontre cidades e propriedades turísticas em um só lugar.</p><a class="button" asp-page="/CreateProperty">+ Cadastrar propriedade</a></div>
+    <div class="hero-stats"><strong>@Model.Cities.Count</strong><span>Cidades</span><strong>@Model.Cities.Sum(c => c.Properties.Count)</strong><span>Propriedades</span></div>
+</section>
+<p class="status">@Model.DatabaseStatus</p>
+<h2>Destinos disponíveis</h2>
+<div class="city-grid">
+@foreach (var city in Model.Cities)
+{
+    <article class="city-card">
+        <div class="city-banner"><span class="country">@city.Country.CountryCode</span><h3>@city.Name</h3><p>@city.Country.CountryName</p></div>
+        <div class="city-body">
+            <span class="eyebrow">@city.Properties.Count propriedade(s)</span>
+            <ul class="property-list">
+            @foreach (var property in city.Properties)
+            {
+                <li><span>@property.Name</span><span class="price">@property.PricePerNight.ToString("F2") <small>/ noite</small></span><a class="edit-link" asp-page="/EditProperty" asp-route-id="@property.Id">Editar</a><a class="delete-link" asp-page="/DeleteProperty" asp-route-id="@property.Id">Excluir</a></li>
+            }
+            </ul>
+            <a class="details" asp-page="/CityDetails" asp-route-name="@city.Name">Ver detalhes →</a>
+        </div>
+    </article>
+}
+</div>

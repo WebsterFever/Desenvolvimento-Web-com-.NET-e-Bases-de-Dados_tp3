@@ -1,0 +1,19 @@
+@page
+@model CityBreaks.Web.Pages.IndexModel
+<h1>CityBreaks – Exercício 6</h1>
+<p>@Model.DatabaseStatus</p>
+<h2>Países, cidades e propriedades</h2>
+@foreach (var country in Model.Countries)
+{
+    <h3>@country.CountryName (@country.CountryCode)</h3>
+    @foreach (var city in country.Cities)
+    {
+        <h4>@city.Name</h4>
+        <ul>
+        @foreach (var property in city.Properties)
+        {
+            <li>@property.Name — @property.PricePerNight.ToString("F2") por noite</li>
+        }
+        </ul>
+    }
+}

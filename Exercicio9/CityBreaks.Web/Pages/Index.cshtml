@@ -1,0 +1,16 @@
+@page
+@model CityBreaks.Web.Pages.IndexModel
+<h1>CityBreaks – Exercício 9</h1>
+<p>@Model.DatabaseStatus</p>
+<p><a asp-page="/CreateProperty">Cadastrar nova propriedade</a></p>
+<h2>Cidades e propriedades turísticas</h2>
+@foreach (var city in Model.Cities)
+{
+    <h3><a asp-page="/CityDetails" asp-route-name="@city.Name">@city.Name</a> — @city.Country.CountryName (@city.Country.CountryCode)</h3>
+    <ul>
+    @foreach (var property in city.Properties)
+    {
+        <li>@property.Name — @property.PricePerNight.ToString("F2") por noite</li>
+    }
+    </ul>
+}

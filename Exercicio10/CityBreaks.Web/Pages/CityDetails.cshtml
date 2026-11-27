@@ -1,0 +1,19 @@
+@page
+@model CityBreaks.Web.Pages.CityDetailsModel
+<section class="form-card"><span class="eyebrow">DESTINO</span><h1>Detalhes de @Model.City.Name</h1>
+<p>País: @Model.City.Country.CountryName (@Model.City.Country.CountryCode)</p>
+<h2>Propriedades turísticas (@Model.City.Properties.Count)</h2>
+@if (Model.City.Properties.Count == 0)
+{
+    <p>Nenhuma propriedade cadastrada.</p>
+}
+else
+{
+    <ul class="property-list">
+    @foreach (var property in Model.City.Properties)
+    {
+        <li>@property.Name — @property.PricePerNight.ToString("F2") por noite <a class="edit-link" asp-page="/EditProperty" asp-route-id="@property.Id">Editar</a></li>
+    }
+    </ul>
+}
+<a asp-page="/Index">Voltar para a lista de cidades</a></section>

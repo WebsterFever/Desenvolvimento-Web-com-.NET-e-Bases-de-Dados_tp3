@@ -1,0 +1,25 @@
+@page
+@model CityBreaks.Web.Pages.CreatePropertyModel
+<section class="form-card"><span class="eyebrow">NOVA PROPRIEDADE</span><h1>Cadastrar nova propriedade</h1>
+<form method="post" asp-page="/CreateProperty">
+    <div asp-validation-summary="All"></div>
+    <p>
+        <label asp-for="Input.Name"></label><br />
+        <input asp-for="Input.Name" maxlength="150" required />
+        <span asp-validation-for="Input.Name"></span>
+    </p>
+    <p>
+        <label asp-for="Input.PricePerNight"></label><br />
+        <input asp-for="Input.PricePerNight" type="number" min="0.01" step="0.01" required />
+        <span asp-validation-for="Input.PricePerNight"></span>
+    </p>
+    <p>
+        <label asp-for="Input.CityId"></label><br />
+        <select asp-for="Input.CityId" asp-items="Model.Cities" required>
+            <option value="">Selecione uma cidade</option>
+        </select>
+        <span asp-validation-for="Input.CityId"></span>
+    </p>
+    <button type="submit">Cadastrar propriedade</button>
+</form>
+<p><a asp-page="/Index">Voltar para a lista de cidades</a></p></section>
